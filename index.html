@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Favorite Person 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(120deg, #ffe0f0, #fff0f5, #ffd1dc);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 3em;
+      text-shadow: 2px 2px 8px #d890c7;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.5em;
+      text-shadow: 1px 1px 6px #d890c7;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background-color: #ff9ac1;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 25px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      background-color: #f06292;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #fff3f8;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 1.5em;
+      opacity: 0;
+      transition: opacity 0.8s;
+      text-shadow: 1px 1px 6px #d890c7;
+    }
+
+    /* Hearts */
+    .heart {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background-color: #ff9ac1;
+      border-radius: 50%;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    /* Emojis */
+    .emoji {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Hey Cutie 💖</h1>
+  <p>HAPPY VALENTINES DAY 🥰</p>
+  <button onclick="showMessage()">Touch Me 💌</button>
+  <div id="message">THANK YOU FOR COMING INTO MY LIFE 🌸💫</div>
+
+  <!-- Background Music -->
+  <audio id="music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const colors = ["#ff9ac1","#ffd1dc","#ffb6b9","#ff6f91","#f06292","#ff4081"];
+    const emojis = ["💖","🥰","🌸","🌟","💌","😍"];
+
+    // Create continuous floating hearts
+    function createHearts(count) {
+      for(let i=0;i<count;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        document.body.appendChild(heart);
+
+        let x = Math.random() * window.innerWidth;
+        let y = Math.random() * window.innerHeight;
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+        heart.style.width = 10 + Math.random()*15 + "px";
+        heart.style.height = heart.style.width;
+        heart.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+
+        const speedX = (Math.random()*2 + 0.5) * (Math.random() < 0.5 ? 1 : -1);
+        const speedY = (Math.random()*2 + 0.5) * (Math.random() < 0.5 ? 1 : -1);
+
+        function moveHeart(){
+          x += speedX;
+          y += speedY;
+          if(x < -20) x = window.innerWidth;
+          if(x > window.innerWidth) x = -20;
+          if(y < -20) y = window.innerHeight;
+          if(y > window.innerHeight) y = -20;
+          heart.style.left = x + "px";
+          heart.style.top = y + "px";
+          requestAnimationFrame(moveHeart);
+        }
+        moveHeart();
+      }
+    }
+
+    // Create continuous floating emojis
+    function createEmojis(count){
+      for(let i=0;i<count;i++){
+        const emoji = document.createElement("div");
+        emoji.classList.add("emoji");
+        emoji.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        document.body.appendChild(emoji);
+
+        let x = Math.random()*window.innerWidth;
+        let y = window.innerHeight + Math.random()*100;
+        emoji.style.left = x + "px";
+        emoji.style.top = y + "px";
+
+        const speedY = 0.5 + Math.random()*1.5;
+        function moveEmoji(){
+          y -= speedY;
+          if(y < -50) y = window.innerHeight + Math.random()*50;
+          emoji.style.top = y + "px";
+          requestAnimationFrame(moveEmoji);
+        }
+        moveEmoji();
+      }
+    }
+
+    // Show message on button click
+    function showMessage(){
+      document.getElementById("message").style.opacity = 1;
+    }
+
+    // Start everything
+    createHearts(50); // 50 hearts floating randomly
+    createEmojis(20); // 20 emojis floating randomly
+  </script>
+
+</body>
+</html>
